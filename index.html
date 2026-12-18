@@ -14,7 +14,7 @@
 #vol3:focus-visible{outline:2px solid var(--pink);outline-offset:2px}#radio:focus{outline:0}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .fine2 a,.small a{color:#1a1ab8}
-.owho{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 0}.owho button{font:inherit;font-size:11px;text-transform:uppercase;letter-spacing:.08em;background:#fff;border:1px solid var(--ink);box-shadow:1px 1px 0 var(--ink);padding:5px 9px;cursor:pointer;color:var(--ink)}.owho button:hover{background:#f6efe2}
+.owho{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px;height:0;overflow:hidden;opacity:0}.owho:focus-within{height:auto;overflow:visible;opacity:1;padding:10px 14px 0}.owho button{font:inherit;font-size:11px;text-transform:uppercase;letter-spacing:.08em;background:#fff;border:1px solid var(--ink);box-shadow:1px 1px 0 var(--ink);padding:5px 9px;cursor:pointer;color:var(--ink)}.owho button:hover{background:#f6efe2}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:#140206;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
@@ -171,9 +171,9 @@ body.pc #cv,body.pc #lbl,body.pc #wait,body.pc #bar{display:none}
 .tb.sw i{width:8px;height:8px;border:1px solid var(--ink);background:#fff;flex:none}.tb.sw.on i{background:var(--ink)}
 .tb.start{padding:0 8px}.tb.start svg{width:70px;height:14px;display:block}.tb.start.on{background:var(--ink);color:#f7f4ef}
 .tsep{width:2px;height:30px;border-left:1px solid #a89f90;border-right:1px solid #fff;margin:0 2px;flex:none}
-.tsp{flex:1}#tmini{display:flex;gap:3px;align-items:center}#tmini .tb{padding:0 8px}#tmini .ttl{max-width:200px}#tmini .ttl #ttrack{overflow:hidden;text-overflow:ellipsis}#tmini .eq{display:none;gap:2px;align-items:flex-end;height:10px}#tmini .eq i{width:2px;background:var(--ink);height:50%;animation:eq .6s ease-in-out infinite alternate}#tmini .eq i:nth-child(2){height:100%;animation-delay:.2s}#tmini .eq i:nth-child(3){height:70%;animation-delay:.4s}#tmini.playing .eq{display:flex}#tpp svg{width:12px;height:12px;fill:currentColor}@media(max-width:620px){#tmini .ttl{display:none}}
+.tsp{flex:1}#tmini{display:flex;gap:0;align-items:center;height:30px;padding:0 4px 0 2px;box-shadow:inset 1px 1px 0 #a89f90,inset -1px -1px 0 #fff;margin-right:6px}#tmini .tb{padding:0 6px;background:none;box-shadow:none;height:26px}#tmini .tb:hover{box-shadow:inset -1px -1px 0 var(--ink),inset 1px 1px 0 #fff}#tmini .ttl{max-width:200px}#tmini .ttl #ttrack{overflow:hidden;text-overflow:ellipsis}#tmini .eq{display:none;gap:2px;align-items:flex-end;height:10px}#tmini .eq i{width:2px;background:var(--ink);height:50%;animation:eq .6s ease-in-out infinite alternate}#tmini .eq i:nth-child(2){height:100%;animation-delay:.2s}#tmini .eq i:nth-child(3){height:70%;animation-delay:.4s}#tmini.playing .eq{display:flex}#tpp svg{width:12px;height:12px;fill:currentColor}@media(max-width:620px){#tmini .ttl{display:none}}
 .tb.twl{background:var(--pink);box-shadow:inset -1px -1px 0 var(--ink),inset 1px 1px 0 #ffd0da,inset -2px -2px 0 #c4485f}.tb.twl:hover{background:#ff8aa3}
-.tb.tsnd{padding:0 8px}.tb.tsnd svg{width:14px;height:14px}
+.tb.tsnd{padding:0 6px;background:none;box-shadow:none;margin-right:-3px}.tb.tsnd:hover{box-shadow:inset -1px -1px 0 var(--ink),inset 1px 1px 0 #fff}.tb.tsnd svg{width:14px;height:14px}
 .tray{height:30px;display:flex;align-items:center;gap:12px;padding:0 12px;box-shadow:inset 1px 1px 0 #a89f90,inset -1px -1px 0 #fff;white-space:nowrap}
 #win.min,#radio.min{display:none!important}
 #pcbtn svg{width:14px;height:14px}
@@ -269,7 +269,7 @@ body.pc #menu .mfoot{background:#ebe4d8;border-top:0}body.pc #menu .mbtn{font:7p
 .tcard .cb:hover span{background:#7cf07c}.tcard .cb:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
 .tcard hr{border:0;border-top:1px solid var(--ink);margin:12px 0 10px}
 .tcard .fp{font:12px/1.45 Inter,sans-serif;color:#3a2f31;margin:0}.tcard .fp a{color:#1a1ab8}
-@media(max-width:620px){.callhero{aspect-ratio:auto;min-height:420px}.tcard{left:4%;right:4%;bottom:4%;padding:12px}.tcard .row{flex-direction:column;gap:10px}.tcard .cb{align-self:stretch}.tcard .cb span{flex:1;justify-content:center}}.callbox{position:relative;width:100%;aspect-ratio:16/9;background:#1a1420;border:1px solid var(--line)}.callbox tavus-embed{display:block;width:100%;height:100%}.callwait{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#1a1420;color:#f6efe2;font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:16px}.callwait canvas{width:120px;height:120px;image-rendering:pixelated;border:1px solid var(--line)}.callwait.err{background:#f6efe2;color:#d2334f}.callwait[hidden]{display:none}.fine2{margin-top:10px;color:#6b6560}
+@media(max-width:620px){.callhero{aspect-ratio:auto;min-height:420px}.tcard{left:4%;right:4%;bottom:4%;padding:12px}.tcard .row{flex-direction:column;gap:10px}.tcard .cb{align-self:stretch}.tcard .cb span{flex:1;justify-content:center}}.callbar{display:flex;align-items:center;gap:14px;padding:10px 14px;border-top:1px solid var(--line);background:#fff}.callbar .small{flex:1}@media(max-width:620px){.callbar{flex-direction:column;align-items:stretch;gap:8px}}.callbox{position:relative;width:100%;aspect-ratio:16/9;background:#1a1420;border:1px solid var(--line)}.callbox tavus-embed{display:block;width:100%;height:100%}.callwait{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#1a1420;color:#f6efe2;font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:16px}.callwait canvas{width:120px;height:120px;image-rendering:pixelated;border:1px solid var(--line)}.callwait.err{background:#f6efe2;color:#d2334f}.callwait[hidden]{display:none}.fine2{margin-top:10px;color:#6b6560}
 
 /* launches */
 #menu #mlrow.on,#menu #mlrow:hover{background:#f3eee6}
@@ -402,6 +402,6 @@ body.introon #stage,body.introon #bar,body.introon #tbar{visibility:hidden}
   <button class="tb tsnd" id="tsnd" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 9a4 4 0 0 1 0 6"/></svg></button>
   <span class="tray"><span id="days2"></span><span id="clock2"></span></span>
 </nav>
-<script src="scene.js?v=74"></script>
+<script src="scene.js?v=75"></script>
 </body>
 </html>
