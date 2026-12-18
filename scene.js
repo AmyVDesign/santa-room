@@ -163,7 +163,7 @@ const ui=()=>{$('#player').classList.toggle('playing',playing);$('#pp').innerHTM
  document.querySelectorAll('.stations button').forEach(b=>b.setAttribute('aria-pressed',playing&&+b.dataset.i===station))};
 const stopMusic=()=>{if(music){clearTimeout(music);music=null}playing=false;ui()};
 const stopCrackle=()=>{if(crackle){crackle.stop();crackle=null}};
-const startCrackle=()=>{if(crackle||!soundOn||document.body.classList.contains('pc'))return;const a=ctx();const len=a.sampleRate*2,buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()<.0012?(Math.random()*2-1):0)+(Math.random()*2-1)*.02;const src=a.createBufferSource();src.buffer=buf;src.loop=true;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=2200;const g=a.createGain();g.gain.value=.7;src.connect(f).connect(g).connect(master);src.start();crackle=src};
+const startCrackle=()=>{};// fire sound removed on request: the noise was distracting
 const setSound=v=>{soundOn=v;sndBtn.setAttribute('aria-label',v?'Sound on':'Sound off');sndBtn.setAttribute('aria-pressed',v);sndBtn.querySelector('.w').style.display=v?'':'none';if(!v){stopMusic();stopCrackle()}else if(fireOn)startCrackle()};
 sndBtn.querySelector('.w').style.display='none';sndBtn.onclick=()=>{try{ctx();setSound(!soundOn)}catch(e){toast('Sound is not available here')}};
 let playStart=0;const dur=s=>{const beat=60/s.bpm;return s.n.split(' ').reduce((a,tok)=>a+beat*(tok.endsWith('h')?2:tok.endsWith('w')?4:1),0)+beat*2};const fmt=x=>{x=Math.max(0,Math.floor(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
@@ -228,7 +228,7 @@ const act={
    body.querySelectorAll('.ph,.face').forEach(p=>{const [x,y,w,h]=p.dataset.c.split(',').map(Number);const c=crop(x,y,w,h,.7);if(p.classList.contains('face')){p.prepend(crop(x,y,w,h,.5));return}if(p.parentElement.classList.contains('pc')){const k=c.getContext('2d');k.globalCompositeOperation='destination-in';const g=k.createRadialGradient(c.width*.5,c.height*.42,c.width*.22,c.width*.5,c.height*.42,c.width*.62);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');k.fillStyle=g;k.fillRect(0,0,c.width,c.height)}p.appendChild(c)});
    $('#callnow').onclick=()=>{close();visit(HOT[0]);act.santa()}})},
  radio:()=>{openRadio();if(!playing){try{play(station)}catch(e){}}},
- fire:()=>{if(game)return;if(!fireOn){fireOn=true;render();startCrackle();toast(soundOn?'The fire crackles':'Fire lit. Turn sound on to hear it');return}startGame()},
+ fire:()=>{if(game)return;if(!fireOn){fireOn=true;render();startCrackle();toast('Fire lit');return}startGame()},
  sackOpen:()=>{let w=[];try{w=(localStorage.getItem('sr-wish')||'').split('\n').map(s=>s.trim()).filter(Boolean)}catch(e){}
   open('Presents',`<h2>Santa made it</h2><p>${w.length?'He read your letter. In the sack: <b>'+w.slice(0,4).join('</b>, <b>')+'</b>.':'A sack of presents came down the chimney. Santa packs what you ask him for on the call.'}</p>
   <div class="row"><button class="btn" id="relight">Light the fire again</button><span class="small">The fireplace resets for the next round.</span></div>`,()=>{$('#relight').onclick=()=>{game=null;fireOn=true;if(soundOn)startCrackle();hud();close();render()}})},
@@ -684,7 +684,12 @@ ui();
  let seenIntro=false;try{seenIntro=sessionStorage.getItem('sr-intro')==='1'}catch(e){}
  intro.setAttribute('role','dialog');intro.setAttribute('aria-modal','true');intro.setAttribute('aria-label','AI Santa, Santa\u2019s room edition');
  if(!seenIntro){document.body.appendChild(intro);document.body.classList.add('introon');
-  {const wi=new Image();wi.src='wall.jpg';wi.onload=()=>{const c=$('#ibg');if(!c)return;const cw=160,ch=Math.max(40,Math.round(160*innerHeight/innerWidth));c.width=cw;c.height=ch;c.getContext('2d').drawImage(wi,0,0,cw,ch)}}
+  /* animated tile background like Tavus's: dark shifting squares + drifting snow dots */
+  {const c=$('#ibg'),k=c.getContext('2d');const PAL=['#2b1f2b','#2a2630','#352428','#2e2a24','#1f1a22','#3a2c33','#262a30','#332a2a','#24202a','#302226'];const CS=4;let cols=0,rows=0,cells=[];
+   const dots=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),v:.0025+Math.random()*.004}));
+   const paint=()=>{for(let i=0;i<cells.length;i++){k.fillStyle=cells[i];k.fillRect((i%cols)*CS,(i/cols|0)*CS,CS,CS)}k.fillStyle='#f6efe2';dots.forEach(d=>k.fillRect(d.x*c.width|0,d.y*c.height|0,1,1))};
+   const size=()=>{cols=Math.ceil(innerWidth/26);rows=Math.ceil(innerHeight/26);c.width=cols*CS;c.height=rows*CS;cells=Array.from({length:cols*rows},()=>PAL[Math.random()*PAL.length|0]);paint()};size();addEventListener('resize',size);
+   let last=0;const loop=now=>{if(!intro.isConnected)return;if(now-last>120){last=now;if(!RM){const n=Math.max(8,cells.length*.015|0);for(let j=0;j<n;j++)cells[Math.random()*cells.length|0]=PAL[Math.random()*PAL.length|0];dots.forEach(d=>{d.y+=d.v;if(d.y>1){d.y=0;d.x=Math.random()}})}paint()}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
   /* loading screen, Tavus style: pixel-grid sky, star streaks, segmented bar, status lines */
   const boot=document.createElement('div');boot.id='boot';boot.innerHTML='<canvas id="bootc"></canvas><div class="bc">'+($('#bar .logo svg')||{outerHTML:''}).outerHTML+'<div class="pb" aria-hidden="true">'+'<i></i>'.repeat(10)+'</div><div class="bt mono" id="bootmsg" role="status">Lighting the fire</div></div><button class="skip mono" id="bootskip">Press any key to skip</button>';
   document.body.appendChild(boot);document.body.classList.add('booton');
