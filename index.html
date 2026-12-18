@@ -329,6 +329,8 @@ body.pc .lc h3,body.pc .lfhead h2,body.pc .lfi .serif,body.pc .lthumb.art>.serif
 #boot .skip{position:absolute;right:18px;top:14px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#bfb4b7;background:none;border:0;cursor:pointer;font-family:inherit}
 #boot.out{opacity:0;transition:opacity .45s}
 body.booton #stage,body.booton #bar,body.booton #tbar,body.booton #intro{visibility:hidden}
+#intro .ibg{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:.6;filter:saturate(.7)}
+#intro .pc,#intro .go,#intro .quiet,#intro .find{position:relative}#intro .go,#intro .quiet,#intro .find{position:absolute}
 #intro .pcr{flex:1.05;display:flex;flex-direction:column;justify-content:center;padding-left:6%;position:relative}#intro h1{font:400 clamp(34px,min(9vw,14vh),112px)/1 "Instrument Serif",Georgia,serif;margin:0 0 10px;text-transform:none;letter-spacing:-.01em}#intro .pw{font-size:clamp(10px,1.5vw,16px);letter-spacing:.25em;text-transform:uppercase;color:#4a4440;margin:0 0 10px}#intro .pcr>svg{width:min(280px,36%);height:auto;color:var(--ink)}#intro .room{position:absolute;left:6%;bottom:0;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#8d847c}
 
 #intro .go{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:none;border:0;color:#f7f4ef;font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;gap:7px}#intro .go i{width:7px;height:7px;background:#ff6b8a;display:inline-block;animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
@@ -406,6 +408,6 @@ body.introon #stage,body.introon #bar,body.introon #tbar{visibility:hidden}
   <button class="tb tsnd" id="tsnd" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 9a4 4 0 0 1 0 6"/></svg></button>
   <span class="tray"><span id="days2"></span><span id="clock2"></span></span>
 </nav>
-<script src="scene.js?v=68"></script>
+<script src="scene.js?v=69"></script>
 </body>
 </html>
