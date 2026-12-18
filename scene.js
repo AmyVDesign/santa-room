@@ -684,7 +684,7 @@ ui();
  let seenIntro=false;try{seenIntro=sessionStorage.getItem('sr-intro')==='1'}catch(e){}
  intro.setAttribute('role','dialog');intro.setAttribute('aria-modal','true');intro.setAttribute('aria-label','AI Santa, Santa\u2019s room edition');
  if(!seenIntro){document.body.appendChild(intro);document.body.classList.add('introon');
-  {const wi=new Image();wi.src='wall.jpg';wi.onload=()=>{const c=$('#ibg');if(!c)return;const cw=110,ch=Math.max(32,Math.round(110*innerHeight/innerWidth));c.width=cw;c.height=ch;c.getContext('2d').drawImage(wi,0,0,cw,ch)}}
+  {const wi=new Image();wi.src='wall.jpg';wi.onload=()=>{const c=$('#ibg');if(!c)return;const cw=160,ch=Math.max(40,Math.round(160*innerHeight/innerWidth));c.width=cw;c.height=ch;c.getContext('2d').drawImage(wi,0,0,cw,ch)}}
   /* loading screen, Tavus style: pixel-grid sky, star streaks, segmented bar, status lines */
   const boot=document.createElement('div');boot.id='boot';boot.innerHTML='<canvas id="bootc"></canvas><div class="bc">'+($('#bar .logo svg')||{outerHTML:''}).outerHTML+'<div class="pb" aria-hidden="true">'+'<i></i>'.repeat(10)+'</div><div class="bt mono" id="bootmsg" role="status">Lighting the fire</div></div><button class="skip mono" id="bootskip">Press any key to skip</button>';
   document.body.appendChild(boot);document.body.classList.add('booton');
