@@ -312,11 +312,11 @@ body.pc .lc h3,body.pc .lfhead h2,body.pc .lfi .serif,body.pc .lthumb.art>.serif
 #intro .pc{position:relative;width:min(900px,86vw,calc(72vh * 1.55));aspect-ratio:1.55;background:#f7f4ef;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 1px rgba(20,2,6,.4);transform:rotate(-2.5deg);display:flex;padding:4%;box-sizing:border-box}
 #intro .pcl{flex:1;display:flex;align-items:center;justify-content:center;border-right:1px solid #cfc7bb;padding-right:4%}#intro .oval{display:block;width:78%;aspect-ratio:240/260;overflow:hidden;border-radius:50%;background:#e9e2d6}#intro .oval canvas{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated}
 #intro .stamp{position:absolute;right:-2px;top:-4px;width:clamp(60px,26%,122px);aspect-ratio:1/1.2;box-sizing:border-box;background:#efe6d2;--h:#f7f4ef;background-image:radial-gradient(circle,var(--h) 2.3px,transparent 2.7px),radial-gradient(circle,var(--h) 2.3px,transparent 2.7px),radial-gradient(circle,var(--h) 2.3px,transparent 2.7px),radial-gradient(circle,var(--h) 2.3px,transparent 2.7px);background-size:9px 9px;background-repeat:repeat-x,repeat-x,repeat-y,repeat-y;background-position:0 -4.5px,0 calc(100% + 4.5px),-4.5px 0,calc(100% + 4.5px) 0;box-shadow:1px 2px 3px rgba(20,2,6,.22);transform:rotate(2.5deg);overflow:visible}
-#intro .sin{position:absolute;inset:9px;background:#4f6b59;border:1px solid #2b3f33;overflow:hidden;box-shadow:inset 0 0 0 2px #efe6d2}
-#intro .sin canvas{position:absolute;inset:4px 4px 16px;width:calc(100% - 8px)!important;height:calc(100% - 20px)!important;object-fit:cover;filter:sepia(.3) saturate(.75) contrast(1.08);border:1px solid rgba(239,230,210,.55)}
-#intro .sin .stop{position:absolute;left:0;right:0;top:3px;text-align:center;font-size:6px;letter-spacing:.22em;color:#efe6d2;text-shadow:0 0 1px #2b3f33}
-#intro .sin .sbot{position:absolute;left:4px;right:4px;bottom:3px;display:flex;justify-content:space-between;align-items:flex-end;color:#efe6d2;font-size:6px;letter-spacing:.14em}
-#intro .sin .sbot b{font:700 13px/1 "Instrument Serif",serif;letter-spacing:0;color:#efe6d2}
+#intro .sin{position:absolute;inset:9px;background:#efe6d2;border:1px solid #2f4a3a;overflow:hidden;box-shadow:inset 0 0 0 2px #efe6d2,inset 0 0 0 3px #2f4a3a;color:#2f4a3a}
+#intro .sin canvas{position:absolute;left:7px;right:7px;top:15px;bottom:18px;width:calc(100% - 14px)!important;height:calc(100% - 33px)!important;object-fit:cover;border:1px solid #2f4a3a}
+#intro .sin .stop{position:absolute;left:0;right:0;top:4px;text-align:center;font:8px/1 "Instrument Serif",Georgia,serif;letter-spacing:.2em;color:#2f4a3a;text-transform:uppercase}
+#intro .sin .sbot{position:absolute;left:7px;right:6px;bottom:3px;display:flex;justify-content:space-between;align-items:flex-end;color:#2f4a3a;font:7px/1 "Instrument Serif",Georgia,serif;letter-spacing:.14em;text-transform:uppercase}
+#intro .sin .sbot b{font:400 14px/1 "Instrument Serif",serif;letter-spacing:0;color:#2f4a3a}
 #intro .pmark{position:absolute;left:-58%;top:26%;width:165%;height:auto;color:#3b2a2d;opacity:.62;mix-blend-mode:multiply;transform:rotate(-9deg);pointer-events:none}
 #boot{position:fixed;inset:0;z-index:60;background:#1b141b;color:#f6efe2;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #boot canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
@@ -406,6 +406,6 @@ body.introon #stage,body.introon #bar,body.introon #tbar{visibility:hidden}
   <button class="tb tsnd" id="tsnd" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 9a4 4 0 0 1 0 6"/></svg></button>
   <span class="tray"><span id="days2"></span><span id="clock2"></span></span>
 </nav>
-<script src="scene.js?v=67"></script>
+<script src="scene.js?v=68"></script>
 </body>
 </html>
