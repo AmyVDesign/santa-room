@@ -165,7 +165,7 @@ const stopMusic=()=>{if(music){clearTimeout(music);music=null}playing=false;ui()
 const stopCrackle=()=>{if(crackle){crackle.stop();crackle=null}};
 const startCrackle=()=>{};// fire sound removed on request: the noise was distracting
 const setSound=v=>{soundOn=v;sndBtn.setAttribute('aria-label',v?'Sound on':'Sound off');sndBtn.setAttribute('aria-pressed',v);sndBtn.querySelector('.w').style.display=v?'':'none';if(!v){stopMusic();stopCrackle()}else if(fireOn)startCrackle()};
-sndBtn.querySelector('.w').style.display='none';sndBtn.onclick=()=>{try{ctx();setSound(!soundOn)}catch(e){toast('Sound is not available here')}};
+sndBtn.querySelector('.w').style.display='none';sndBtn.onclick=e=>{window.__openVol?window.__openVol(e,sndBtn):(()=>{try{ctx();setSound(!soundOn)}catch(_){toast('Sound is not available here')}})()};
 let playStart=0;const dur=s=>{const beat=60/s.bpm;return s.n.split(' ').reduce((a,tok)=>a+beat*(tok.endsWith('h')?2:tok.endsWith('w')?4:1),0)+beat*2};const fmt=x=>{x=Math.max(0,Math.floor(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
 const play=i=>{stopMusic();station=(i+songs.length)%songs.length;i=station;const a=ctx();if(!soundOn)setSound(true);const s=songs[i],beat=60/s.bpm,seq=s.n.split(' ');playing=true;playStart=a.currentTime;ui();
  const run=()=>{let tm=a.currentTime+.05;seq.forEach(tok=>{const m=tok.match(/^([A-G]\d)([hw]?)$/);const d=beat*(m[2]==='h'?2:m[2]==='w'?4:1);
@@ -582,10 +582,10 @@ ui();
  /* minimise buttons and the volume popup */
  $('#wmin').onclick=()=>{win_.classList.add('min');paintTasks()};$('#rmin').onclick=()=>{radio.classList.add('min');paintTasks()};
  const pop=$('#volpop'),v3=$('#vol3'),mute=$('#mute');const vsync=()=>{v3.value=$('#vol').value;v3.style.setProperty('--p',v3.value+'%');mute.checked=!soundOn};
- $('#tsnd').onclick=e=>{e.stopPropagation();const on=!pop.classList.contains('open');pop.classList.toggle('open',on);if(on){vsync();const r=$('#tsnd').getBoundingClientRect(),sr=stage.getBoundingClientRect();pop.style.right='auto';pop.style.left=Math.min(sr.width-pop.offsetWidth-4,Math.max(4,r.left+r.width/2-sr.left-pop.offsetWidth/2))+'px';pop.style.bottom='6px';v3.focus()}};
+ const openVol=(e,btn)=>{e.stopPropagation();const on=!pop.classList.contains('open');pop.classList.toggle('open',on);if(on){vsync();const r=btn.getBoundingClientRect(),sr=stage.getBoundingClientRect();pop.style.right='auto';pop.style.left=Math.min(sr.width-pop.offsetWidth-4,Math.max(4,r.left+r.width/2-sr.left-pop.offsetWidth/2))+'px';pop.style.bottom='6px';v3.focus()}};window.__openVol=openVol;$('#tsnd').onclick=e=>openVol(e,$('#tsnd'));
  v3.oninput=()=>{$('#vol').value=v3.value;$('#vol').dispatchEvent(new Event('input',{bubbles:true}));if(master)master.gain.value=v3.value/100;v3.style.setProperty('--p',v3.value+'%');$('#vol2').value=v3.value;volFill&&volFill()};
  mute.onchange=()=>{try{ctx();setSound(!mute.checked)}catch(e){toast('Sound is not available here')}};
- document.addEventListener('pointerdown',e=>{if(pop.classList.contains('open')&&!pop.contains(e.target)&&!$('#tsnd').contains(e.target))pop.classList.remove('open')});
+ document.addEventListener('pointerdown',e=>{if(pop.classList.contains('open')&&!pop.contains(e.target)&&!$('#tsnd').contains(e.target)&&!sndBtn.contains(e.target))pop.classList.remove('open')});addEventListener('keydown',e=>{if(e.key==='Escape'&&pop.classList.contains('open')){pop.classList.remove('open');sndBtn.focus()}});
  /* Santa.doc on the computer: North Pole Word */
  const roomDoc=act.doc;
  act.doc=h=>{if(mode!=='pc')return roomDoc(h);let saved='';try{saved=localStorage.getItem('sr-doc')||''}catch(e){}
