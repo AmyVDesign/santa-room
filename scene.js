@@ -159,7 +159,7 @@ const songs=[
  {t:'Raven on the Rooftop',bpm:160,n:'C5 C5 B4 C5 A4h G4h E4 G4 A4 G4 E4h D4h C4 E4 G4 G4 A4 G4 E4h G4 A4 B4 C5 B4 A4 G4w'}];
 let station=0;
 const PLAYI='<svg class="ico" viewBox="0 0 24 24"><path d="M6 3h3v2h3v3h3v3h3v2h-3v3h-3v3H9v2H6z" fill="currentColor" stroke="none"/></svg>',PAUSEI='<svg class="ico" viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z" fill="currentColor" stroke="none"/></svg>';
-const ui=()=>{$('#player').classList.toggle('playing',playing);$('#pp').innerHTML=playing?PAUSEI:PLAYI;$('#pp').setAttribute('aria-label',playing?'Pause music':'Play music');$('#track').textContent=songs[station].t;$('#rpp').innerHTML=playing?PAUSEI:PLAYI;$('#rpp').setAttribute('aria-label',playing?'Pause':'Play');$('#rtitle').textContent=songs[station].t;document.querySelectorAll('#rlist button').forEach((b,i)=>{b.classList.toggle('cur',i===station&&playing)});
+const ui=()=>{$('#player').classList.toggle('playing',playing);$('#pp').innerHTML=playing?PAUSEI:PLAYI;$('#pp').setAttribute('aria-label',playing?'Pause music':'Play music');$('#track').textContent=songs[station].t;$('#rpp').innerHTML=playing?PAUSEI:PLAYI;$('#rpp').setAttribute('aria-label',playing?'Pause':'Play');$('#rtitle').textContent=songs[station].t;$('#tmini').classList.toggle('playing',playing);$('#tpp').innerHTML=playing?PAUSEI:PLAYI;$('#tpp').setAttribute('aria-label',playing?'Pause music':'Play music');$('#ttrack').textContent=songs[station].t;document.querySelectorAll('#rlist button').forEach((b,i)=>{b.classList.toggle('cur',i===station&&playing)});
  document.querySelectorAll('.stations button').forEach(b=>b.setAttribute('aria-pressed',playing&&+b.dataset.i===station))};
 const stopMusic=()=>{if(music){clearTimeout(music);music=null}playing=false;ui()};
 const stopCrackle=()=>{if(crackle){crackle.stop();crackle=null}};
@@ -174,16 +174,16 @@ const play=i=>{stopMusic();station=(i+songs.length)%songs.length;i=station;const
   music=setTimeout(run,(tm-a.currentTime)*1000+beat*2000)};
  run()};
 const togglePlay=()=>{try{playing?stopMusic():play(station)}catch(e){toast('Sound is not available here')}};
-$('#pp').onclick=e=>{togglePlay();e.currentTarget.blur()};$('#rpp').onclick=togglePlay;$('#rback').onclick=()=>{try{play(station-1)}catch(e){toast('Sound is not available here')}};$('#rnext').onclick=()=>{try{play(station+1)}catch(e){toast('Sound is not available here')}};
+$('#pp').onclick=e=>{togglePlay();e.currentTarget.blur()};$('#tpp').onclick=e=>{togglePlay();e.currentTarget.blur()};$('#rpp').onclick=togglePlay;$('#rback').onclick=()=>{try{play(station-1)}catch(e){toast('Sound is not available here')}};$('#rnext').onclick=()=>{try{play(station+1)}catch(e){toast('Sound is not available here')}};
 /* big player window */
 const radio=$('#radio'),rlist=$('#rlist'),eqg=$('#eqg');const lv=new Array(28).fill(0);let rtimer=null;
 for(let c=0;c<28;c++){const col=document.createElement('span');for(let r=0;r<5;r++){const i=document.createElement('i');col.appendChild(i)}eqg.appendChild(col)}
 songs.forEach((sg,i)=>{const b=document.createElement('button');b.innerHTML=`<span class="n">${String(i+1).padStart(2,'0')}</span><span class="eqi"><i></i><i></i><i></i></span><span class="t">${sg.t}</span><span class="d">${fmt(dur(sg))}</span>`;b.onclick=()=>{try{play(i)}catch(e){toast('Sound is not available here')}};rlist.appendChild(b)});
 const rtick=()=>{for(let c=0;c<28;c++){lv[c]=playing?Math.max(0,Math.min(5,lv[c]+Math.round((Math.random()-.5)*2.4))):0;const col=eqg.children[c];for(let r=0;r<5;r++)col.children[r].className=lv[c]>=5-r?(r<2?'p':'c'):''}
  const d=dur(songs[station]),el=playing&&ac?(ac.currentTime-playStart)%d:0;$('#rel').textContent=fmt(el);$('#rdur').textContent=fmt(d);$('#rprog').style.width=(el/d*100)+'%';$('#rvoln').textContent=$('#vol').value};
-const openRadio=()=>{rLast=document.activeElement;radio.classList.add('open');$('#rcover').innerHTML='';$('#rcover').appendChild(crop(50,105,170,170,.7));ui();rtick();clearInterval(rtimer);rtimer=setInterval(rtick,140);$('#rsmall').focus()};
+const openRadio=()=>{rLast=document.activeElement;radio.classList.add('open');$('#rcover').innerHTML='';$('#rcover').appendChild(crop(50,105,170,170,.7));ui();rtick();clearInterval(rtimer);rtimer=setInterval(rtick,140);radio.setAttribute('tabindex','-1');radio.focus({preventScroll:true})};
 let rLast=null;const closeRadio=()=>{radio.classList.remove('open');clearInterval(rtimer);rtimer=null;rLast&&rLast.focus&&rLast.focus();rLast=null};
-$('#big').onclick=openRadio;$('#rsmall').onclick=closeRadio;$('#rx').onclick=closeRadio;
+$('#big').onclick=openRadio;$('#tbig').onclick=openRadio;$('#rsmall').onclick=closeRadio;$('#rx').onclick=closeRadio;
 $('#vol2').oninput=e=>{$('#vol').value=e.target.value;if(master)master.gain.value=e.target.value/100;$('#rvoln').textContent=e.target.value;volFill()};$('#vol').addEventListener('input',e=>{$('#vol2').value=e.target.value});
 
 /* ---------- windows ---------- */

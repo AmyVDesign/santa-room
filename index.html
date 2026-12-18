@@ -11,7 +11,7 @@
 :root{color-scheme:dark;--cream:#f6efe2;--ink:#140206;--pink:#ee7c86;--line:#140206}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 :focus-visible{outline:2px solid var(--pink);outline-offset:2px}
-#vol3:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+#vol3:focus-visible{outline:2px solid var(--pink);outline-offset:2px}#radio:focus{outline:0}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .fine2 a,.small a{color:#1a1ab8}
 .owho{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 0}.owho button{font:inherit;font-size:11px;text-transform:uppercase;letter-spacing:.08em;background:#fff;border:1px solid var(--ink);box-shadow:1px 1px 0 var(--ink);padding:5px 9px;cursor:pointer;color:var(--ink)}.owho button:hover{background:#f6efe2}
@@ -171,7 +171,7 @@ body.pc #cv,body.pc #lbl,body.pc #wait,body.pc #bar{display:none}
 .tb.sw i{width:8px;height:8px;border:1px solid var(--ink);background:#fff;flex:none}.tb.sw.on i{background:var(--ink)}
 .tb.start{padding:0 8px}.tb.start svg{width:70px;height:14px;display:block}.tb.start.on{background:var(--ink);color:#f7f4ef}
 .tsep{width:2px;height:30px;border-left:1px solid #a89f90;border-right:1px solid #fff;margin:0 2px;flex:none}
-.tsp{flex:1}
+.tsp{flex:1}#tmini{display:flex;gap:3px;align-items:center}#tmini .tb{padding:0 8px}#tmini .ttl{max-width:200px}#tmini .ttl #ttrack{overflow:hidden;text-overflow:ellipsis}#tmini .eq{display:none;gap:2px;align-items:flex-end;height:10px}#tmini .eq i{width:2px;background:var(--ink);height:50%;animation:eq .6s ease-in-out infinite alternate}#tmini .eq i:nth-child(2){height:100%;animation-delay:.2s}#tmini .eq i:nth-child(3){height:70%;animation-delay:.4s}#tmini.playing .eq{display:flex}#tpp svg{width:12px;height:12px;fill:currentColor}@media(max-width:620px){#tmini .ttl{display:none}}
 .tb.twl{background:var(--pink);box-shadow:inset -1px -1px 0 var(--ink),inset 1px 1px 0 #ffd0da,inset -2px -2px 0 #c4485f}.tb.twl:hover{background:#ff8aa3}
 .tb.tsnd{padding:0 8px}.tb.tsnd svg{width:14px;height:14px}
 .tray{height:30px;display:flex;align-items:center;gap:12px;padding:0 12px;box-shadow:inset 1px 1px 0 #a89f90,inset -1px -1px 0 #fff;white-space:nowrap}
@@ -212,16 +212,9 @@ body.pc #fs svg{display:none}body.pc #fs:before{content:'';width:8px;height:7px;
 body.pc #rsmall{width:auto;padding:0 6px;font-size:7px}
 body.pc #win,body.pc #radio{box-shadow:inset -1px -1px 0 #a89f90,inset 1px 1px 0 #fff,2px 2px 0 rgba(20,2,6,.5);border:1px solid var(--ink);padding:2px;background:#ebe4d8}
 body.pc #win.max{width:calc(100% - 16px)!important}
-/* old media player */
-body.pc #radio{font-family:Silkscreen,monospace;font-size:8px;width:min(400px,calc(100% - 32px))}
-body.pc #radio .dark{background:#0d1a10;color:#5be35b;padding:10px 12px;border:1px solid var(--ink);box-shadow:inset 1px 1px 0 #000,inset -1px -1px 0 #2a4a2e;margin:0 0 2px}
-body.pc #radio .np{gap:12px;margin-bottom:10px}body.pc #rcover canvas{width:64px;height:64px;padding:2px;background:#5be35b}
-body.pc #radio .now{color:#5be35b;font-size:7px;margin-bottom:6px;opacity:.75}body.pc #radio .serif{font:22px/1.1 VT323,monospace;text-transform:uppercase;color:#5be35b;text-shadow:0 0 6px rgba(91,227,91,.6)}
-body.pc #eqg i{background:#163a1c}body.pc #eqg i.p{background:#ffd84a}body.pc #eqg i.c{background:#5be35b}
-body.pc #radio .prog{font:16px VT323,monospace;color:#5be35b}body.pc #radio .prog .bar{background:#163a1c}body.pc #radio .prog .bar i{background:#5be35b}body.pc #radio .prog .bar i::after{background:#fffaf0;border:1px solid var(--ink);width:8px;height:12px;top:-4px}
-body.pc #vol2{border-color:#5be35b;background:linear-gradient(#5be35b,#5be35b) left/var(--p) 100% no-repeat #163a1c}body.pc #vol2::-webkit-slider-thumb{background:#fffaf0;border:1px solid var(--ink)}
-body.pc #radio .ctl{background:#ebe4d8;border-bottom:1px solid #a89f90;padding:8px 10px;gap:6px}body.pc #radio .ctl button{width:40px;height:30px;background:#f7f2e8;border:0;box-shadow:inset -1px -1px 0 var(--ink),inset 1px 1px 0 #fff,inset -2px -2px 0 #a89f90}body.pc #radio .ctl button:active{transform:none;box-shadow:inset 1px 1px 0 var(--ink),inset -1px -1px 0 #fff}
-body.pc #rlist{background:#0d1a10;border:1px solid var(--ink);box-shadow:inset 1px 1px 0 #000;padding:6px 0;margin-top:2px}body.pc #rlist button{font:18px/1 VT323,monospace;text-transform:uppercase;color:#5be35b;min-height:28px;padding:0 12px;gap:10px}body.pc #rlist .n,body.pc #rlist .d{color:#5be35b;font:inherit;opacity:.7}body.pc #rlist button:hover{background:#163a1c}body.pc #rlist button.cur{background:#5be35b;color:#0d1a10;font-weight:400}body.pc #rlist .eqi i{background:#0d1a10}
+/* desktop radio keeps the Tavus look; only the window chrome is retro */
+body.pc #radio{width:min(420px,calc(100% - 32px))}
+body.pc #radio .dark{margin:0}
 /* volume popup */
 #volpop{position:absolute;right:88px;bottom:44px;z-index:12;width:64px;background:#ebe4d8;border:1px solid var(--ink);box-shadow:inset -1px -1px 0 #a89f90,inset 1px 1px 0 #fff,2px 2px 0 rgba(20,2,6,.5);padding:8px 6px 6px;display:none;flex-direction:column;align-items:center;gap:8px;font:7px Silkscreen,monospace;text-transform:uppercase;color:var(--ink)}
 #volpop.open{display:flex}
@@ -404,10 +397,11 @@ body.introon #stage,body.introon #bar,body.introon #tbar{visibility:hidden}
   <span class="tsep"></span>
   <span id="tasks" style="display:contents"></span>
   <span class="tsp"></span>
+  <span id="tmini" aria-label="Music player"><button class="tb" id="tpp" aria-label="Play music"></button><button class="tb ttl" id="tbig"><span class="vh">Open North Pole Radio: </span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="ttrack"></span></button></span>
   <a class="tb twl" href="https://maker.tavus.io/auth/sign-up" target="_blank" rel="noopener">Join the waitlist</a>
   <button class="tb tsnd" id="tsnd" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 9a4 4 0 0 1 0 6"/></svg></button>
   <span class="tray"><span id="days2"></span><span id="clock2"></span></span>
 </nav>
-<script src="scene.js?v=73"></script>
+<script src="scene.js?v=74"></script>
 </body>
 </html>
